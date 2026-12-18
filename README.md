@@ -54,7 +54,7 @@ The UK model assigns **6,378 of 12,023 registrations** to the app route. Countin
 
 **Try the dashboard.** Select App and compare iOS with Android. For every 100 simulated download clicks, roughly 48 iOS and 57 Android visitors reach a matched first open. I would check attribution across the store handoff before changing the guide. The simulation assumes different device losses, so this gap demonstrates the diagnostic method.
 
-[Daily data](results/funnel.csv) · [Funnel SQL](sql/funnel.sql) · [Assumptions and experiment](measurement.md) · [UK growth model](https://github.com/SebGuo/exchange-growth-analytics)
+[Daily data](results/funnel.csv) · [Funnel SQL](sql/funnel.sql) · [Account checks](sql/audit.sql) · [Assumptions and experiment](measurement.md) · [UK growth model](https://github.com/SebGuo/exchange-growth-analytics)
 
 ## Reproduce the analysis
 
@@ -71,3 +71,5 @@ python3 experiment.py
 ```
 
 Open [the dashboard](https://sebguo.github.io/global-app-distribution-operations/) or load the generated docs/index.html locally. The dashboard works offline. The test checks the source ledger, the 184-day coverage and reconciliation. The final command runs an independent A/B example.
+
+GitHub language statistics exclude the dashboard template and generated HTML. The [template](view.html) and [Python build](dashboard.py) are available for inspection.

@@ -65,6 +65,9 @@ def build():
                    ((e['event_id'],int(e['user_id']),e['kind'],e['day'])
                     for e in read('inputs/activity.csv')))
     db.executescript((ROOT/'sql/funnel.sql').read_text())
+    issues = db.execute((ROOT/'sql/audit.sql').read_text()).fetchall()
+    if issues:
+        raise ValueError(f'Account-level reconciliation failed: {issues}')
     actual = {(m,c):list(values) for m,c,*values in db.execute("""
         SELECT substr(signup,1,7),channel,count(*),count(verified),count(funded),count(paid)
         FROM cohorts WHERE ok GROUP BY 1,2""")}
