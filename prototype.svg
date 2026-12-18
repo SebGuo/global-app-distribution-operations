@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Arial,sans-serif"><rect width="900" height="440" rx="18" fill="#eaf1f3"/>
+<g transform="translate(50 32)"><rect width="380" height="355" rx="24" fill="white"/><rect x="25" y="221" width="330" height="54" rx="10" fill="#00685e"/>
+<text x="36" y="46" font-size="16" fill="#08736a">01   /   DEVICE</text>
+<text x="36" y="93" font-size="28" fill="#132e42">Choose your device</text>
+<text x="36" y="146" font-size="20" fill="#365165">●   iOS</text>
+<text x="36" y="188" font-size="20" fill="#365165">○   Android</text>
+<text x="36" y="255" font-size="20" fill="white">View instructions</text>
+<text x="36" y="318" font-size="17" fill="#00685e">Need help choosing?</text>
+</g>
+<g transform="translate(470 32)"><rect width="380" height="355" rx="24" fill="white"/><rect x="25" y="221" width="330" height="54" rx="10" fill="#00685e"/>
+<text x="36" y="46" font-size="16" fill="#08736a">02   /   INSTALLATION</text>
+<text x="36" y="93" font-size="28" fill="#132e42">Install on iOS</text>
+<text x="36" y="146" font-size="20" fill="#365165">1   Open the app listing</text>
+<text x="36" y="188" font-size="20" fill="#365165">2   Tap Get, then open the app</text>
+<text x="36" y="255" font-size="20" fill="white">Open App Store</text>
+<text x="36" y="318" font-size="17" fill="#00685e">Change device   ·   Get help</text>
+</g>
+<text x="450" y="420" text-anchor="middle" fill="#435a6e" font-size="16">Reconstructed concept · Supported market example</text></svg>

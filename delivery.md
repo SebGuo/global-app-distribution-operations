@@ -32,3 +32,21 @@ flowchart TD
 ## Rollout decision
 
 Keep device handling and event names shared. Let market teams maintain translations and verify local destinations. Before releasing a locale, record the reviewer, device, destination and test date. If a listing changes, pause the affected route, display a support message and retest before restoring it. Other verified locales can remain live.
+
+## Who coordinated each decision?
+
+This is a reconstruction of working relationships. Arrows show handoffs, independent of formal reporting lines.
+
+```mermaid
+flowchart TD
+  A[UK Growth Operations] -->|Proposal| B[Headquarters]
+  B -->|Shared scope| C[Project lead · Sebastian Guo]
+  C -->|Wireframes and requirements| D[IT delivery]
+  C -->|Copy and guidance| E[Regional marketing teams]
+  D -->|Shared release| E
+  E -->|Local feedback| C
+```
+
+## Prototype review
+
+[Open the reconstructed wireframes](prototype.svg). The first screen lets a visitor correct the device choice. The second makes help available before the store handoff. A useful usability check is whether a visitor who sees the wrong device can recover without returning to the campaign link.
