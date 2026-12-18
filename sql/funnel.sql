@@ -1,21 +1,17 @@
--- Earliest qualifying event at each step, within 24 hours of entry.
-WITH visits AS (
-  SELECT id, platform, channel, MIN(t) AS v
-  FROM events WHERE event = 'visit' GROUP BY id, platform, channel
-), clicks AS (
-  SELECT a.*, MIN(e.t) AS c FROM visits a
-  LEFT JOIN events e ON a.id=e.id AND e.event='click'
-    AND e.t BETWEEN a.v AND a.v+86400
-  GROUP BY a.id, a.platform, a.channel, a.v
-), opens AS (
-  SELECT a.*, MIN(e.t) AS o FROM clicks a
-  LEFT JOIN events e ON a.id=e.id AND e.event='first_open'
-    AND e.t BETWEEN a.c AND a.v+86400
-  GROUP BY a.id, a.platform, a.channel, a.v, a.c
+-- Collapse repeat fills before joining to a unique registration.
+CREATE TABLE cohorts AS
+WITH k AS (
+ SELECT a.*, min(e.day) verified FROM accounts a LEFT JOIN events e
+ ON a.id=e.id AND e.kind='kyc' AND e.day>=a.signup GROUP BY a.id
+), d AS (
+ SELECT k.*, min(e.day) funded FROM k LEFT JOIN events e
+ ON k.id=e.id AND e.kind='deposit' AND e.day>=k.verified GROUP BY k.id
 )
-SELECT platform, channel, COUNT(*) AS visits, COUNT(c) AS clicks,
-       COUNT(o) AS first_opens,
-       ROUND(100.0*COUNT(c)/COUNT(*),2) AS click_pct,
-       ROUND(100.0*COUNT(o)/NULLIF(COUNT(c),0),2) AS open_per_click_pct,
-       ROUND(100.0*COUNT(o)/COUNT(*),2) AS open_per_visit_pct
-FROM opens GROUP BY platform, channel ORDER BY platform, channel;
+SELECT d.*, min(e.day) paid FROM d LEFT JOIN events e
+ ON d.id=e.id AND e.kind='trade' AND e.day>=d.funded GROUP BY d.id;
+
+CREATE VIEW breakdown AS
+SELECT signup, channel, route, device, count(*) signups,
+ count(verified) kyc, count(funded) deposits, count(paid) traders,
+ sum(ok) eligible, count(paid) FILTER(WHERE ok) eligible_traders
+FROM cohorts GROUP BY signup,channel,route,device;

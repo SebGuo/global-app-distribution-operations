@@ -1,21 +1,25 @@
-# Which channel needs attention first?
+# Measurement and reconciliation
 
-[Overview](README.md) · [Generated results](results/funnel.csv) · [Query](sql/funnel.sql)
+[Dashboard](https://sebguo.github.io/global-app-distribution-operations/) · [Case](README.md)
 
-## Worked example with synthetic data
+## Which account gets credit?
 
-Each channel has 500 visits per platform. The simulation deliberately gives community traffic a high click rate and a lower chance of opening the app after clicking.
+The [UK growth model](https://github.com/SebGuo/exchange-growth-analytics/tree/be26b0c601b528c57966dbcf4fab39015205c27b) supplies the synthetic cohort. This repository includes a copy of its generator with directory creation added and six comparison fields from its cohort report.
 
-| Source | Visits | Clicks | First opens | Opens per visit |
-|---|---:|---:|---:|---:|
-| Community | 1,000 | 683 | 317 | 31.7% |
-| Website | 1,000 | 615 | 448 | 44.8% |
+- **Channel** records acquisition. The model normalises URL paths, treats the three matching UK routes as Direct, and maps creators to KOL and partners to BD. The remaining channels are Referral, Paid search, Paid social and Organic. Conflicting creator or partner paths stop this simulation for review.
+- **Route** records registration. Each unique account receives one simulated route. App means a modelled download-page journey ending in mobile signup. Website means signup in a browser. Other covers assisted or unclassified signups. Using an app later never duplicates a website registration.
+- **Device** applies only to App. The SQL join collapses repeat events to first qualifying dates. Verification precedes funding and only a fee-bearing futures fill on or after funding counts. Same-day transitions are allowed. The ledger contains 369 users with waived fills only. None qualifies through those fills.
+- **Window** covers UTC registration cohorts from July through December 2025, with events through 31 December. The daily first-trader series groups by signup day. A late December signup has less observation time than a July signup.
 
-Community leads by 68 clicks yet trails by 131 first opens. Before spending more on distribution, I would check whether in-app browsers lose attribution during the store handoff. If tracking holds, I would test the instructions shown before that handoff. The example cannot establish why users dropped out.
+## What was simulated?
 
-## Measurement contract
+The model works backwards from the shared account ledger. It draws one route per account from channel-specific probabilities and assigns devices to App signups. Daily loss counts are sampled separately for each channel and route using the [seeded assumptions](analyse.py). Each app signup has one modelled first open, click and visit on its cohort day. Additional sessions drop out at each step. Non-app visits skip download events. Visits count sessions, so never interpret them as distinct people.
 
-One ID represents one visit with a fixed source and platform. Count each stage once, in order, within 86,400 seconds of entry. A first open requires a matched app event. A click alone gives no evidence of installation. Unmatched opens stay outside the numerator. In production, report match coverage separately and compare only mature cohorts.
+The simulation increases expected **non-converting traffic** by a factor of 1.22 on weekends and 1.64 during 11–16 August, 6–10 October and 24–30 November. These multipliers compound. The calendar is illustrative and cannot support causal estimates. Existing customer counts stay fixed. For the full UK sample, daily visits average 414.2 on ordinary weekdays, 478.2 on non-campaign weekends and 670.6 on campaign days.
+
+## Account review
+
+The primary funnel includes all accounts. Screening removes unresolved or confirmed abuse cases and accounts with outstanding or failed VPN rechecks. The lower panel reports 11,582 eligible registrations and 4,064 paid traders for the full selection. The build compares verified, funded, registered and first-trader counts for all 42 month–channel groups with [the pinned benchmark](reference.csv).
 
 ## Proposed experiment
 

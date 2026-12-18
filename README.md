@@ -8,7 +8,7 @@ I raised a UK app availability issue with headquarters and led the launch of a s
 |---|---|---|
 | **25 days** from proposal | **iOS and Android** | Headquarters adopted the UK proposal for global rollout |
 
-[Live product](https://www.mexc.com/download) · [Requirements and rollout](delivery.md) · [Wireframes](prototype.svg) · [A/B analysis](measurement.md)
+**[Open the interactive UK dashboard](https://sebguo.github.io/global-app-distribution-operations/)** · [Live product](https://www.mexc.com/download) · [Requirements and rollout](delivery.md) · [Wireframes](prototype.svg) · [A/B analysis](measurement.md)
 
 ## Why a shared page?
 
@@ -39,31 +39,33 @@ I proposed a shared destination where teams could maintain installation guidance
 
 The core experience remained in use when I reviewed it in December 2026. The public page shows the current interface. The project history is my account of the work.
 
-## Where would I investigate first?
+## How much activation can the app route explain?
 
-In a simulation with equal traffic, community links produced **68 more clicks but 131 fewer first opens** than the website. I would check for lost attribution in in-app browsers before changing the campaign budget.
+The UK model assigns **6,378 of 12,023 registrations** to the app route. Counting every UK signup as a download-page conversion would incorrectly include 5,645 website and other registrations. The split illustrates an attribution problem. It cannot measure the actual impact of the launch.
 
-| Synthetic channel | Visits | Clicks | First opens | Opens per visit |
-|---|---:|---:|---:|---:|
-| Website | 1,000 | 615 | 448 | 44.8% |
-| Creator | 1,000 | 530 | 342 | 34.2% |
-| Community | 1,000 | 683 | 317 | 31.7% |
-| Partner | 1,000 | 495 | 306 | 30.6% |
+| Simulated route | Sessions | Registrations | Verified | Funded | First paid traders |
+|---|---:|---:|---:|---:|---:|
+| App | 57,241 | 6,378 | 4,775 | 3,471 | 2,189 |
+| Website | 20,805 | 3,966 | 2,982 | 2,185 | 1,417 |
+| Other | 5,922 | 1,679 | 1,261 | 936 | 605 |
+| **UK before review** | **83,968** | **12,023** | **9,018** | **6,592** | **4,211** |
 
-[Download the interactive dashboard](https://raw.githubusercontent.com/SebGuo/global-app-distribution-operations/main/results/app-distribution.html) and open the saved HTML file in a browser. Switch from clicks to first opens and compare iOS with Android.
+**Try the dashboard.** Select App and compare iOS with Android. For every 100 simulated download clicks, roughly 48 iOS and 57 Android visitors reach a matched first open. I would check attribution across the store handoff before changing the guide. The simulation assumes different device losses, so this gap demonstrates the diagnostic method.
 
-[Experiment decision](measurement.md) · [SQL funnel](sql/funnel.sql) · [Platform breakdown](results/funnel.csv)
+[Daily data](results/funnel.csv) · [Funnel SQL](sql/funnel.sql) · [Assumptions and experiment](measurement.md) · [UK growth model](https://github.com/SebGuo/exchange-growth-analytics)
 
 ## Reproduce the analysis
 
-Run from the repository root with Python 3.9+ and the standard library.
+The two UK repositories share the **same synthetic accounts**. Never add their totals. The reported registration and first-trader benchmarks set the scale. All route assignments, traffic and device figures are simulated. The launch history comes from my project experience.
+
+Run in order with Python 3.11+ and the standard library.
 
 ```sh
+python3 source_model.py
 python3 analyse.py
-python3 experiment.py
 python3 dashboard.py
+python3 test_model.py
+python3 experiment.py
 ```
 
-The first command validates event ordering and generates the CSV. The second evaluates a separate fictional A/B test. The third builds an offline dashboard from the CSV.
-
-The project history is my account of delivery. The wireframes and rollout checklist are reconstructions. All funnel and experiment figures are synthetic. I have no page-specific production conversion figures to report.
+Open [the dashboard](https://sebguo.github.io/global-app-distribution-operations/) or load the generated docs/index.html locally. The dashboard works offline. The test checks the source ledger, the 184-day coverage and reconciliation. The final command runs an independent A/B example.

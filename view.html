@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK acquisition · App distribution | Sebastian Guo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#142938;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1180px;margin:auto;padding:24px}header{background:#102938;color:white}
+nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}nav{font-size:12px;letter-spacing:1px;color:#99e1d6}
+a{color:inherit;text-underline-offset:4px}h1{font-size:clamp(28px,4vw,46px);margin:18px 0 2px;letter-spacing:-.045em;line-height:1.15}
+header p{color:#d5e0e8;margin:8px 0 6px}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 6px}
+form,#stats,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+label,small,footer,.sub{color:#516677;font-size:13px}select,button{color:#142938;border-radius:8px;background:white;border:1px solid #ccd7df;padding:10px;font:inherit;font-weight:550;cursor:pointer}
+select{max-width:100%}form select{display:block;width:100%;margin-top:5px;font-size:14px}button:hover{background:#e8f4ef}
+article,section{background:white;border:1px solid #dfe6ea;border-radius:14px;padding:20px;min-width:0}
+strong{font-size:clamp(24px,3vw,34px);display:block;letter-spacing:-.04em}article:last-child{background:#d9f4ec;color:#095e56}
+.grid{grid-template-columns:1fr 1.24fr}.stage{display:grid;grid-template-columns:1fr auto 60px;gap:10px;align-items:center;font-size:14px;padding:7px 0}
+.track{grid-column:1/-1;background:#eef2f6;border-radius:4px}.track span{height:6px;border-radius:4px;background:#128074;display:block}
+em{font-style:normal;text-align:right;font-size:13px;color:#516677}
+#plot{width:100%;height:188px;display:block;touch-action:pan-y}#tip{font-weight:600;color:#105f58;margin-top:8px}
+#callout{border-left:3px solid #129685;padding:6px 12px;background:#f1f8f6;margin:18px 0 0;font-size:14px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;border-bottom:1px solid #e6ebef;padding:10px 8px}th{font-size:12px;color:#506376}th:first-child,td:first-child{text-align:left}
+td:last-child{color:#11685e;font-weight:650}footer{padding:18px 0}section+section{margin-top:0}#audit{margin:12px 0 0}
+@media(max-width:800px){form,#stats{grid-template-columns:1fr 1fr;gap:8px}.grid{grid-template-columns:1fr}main,header>div{padding:15px}article,section{padding:14px}small{font-size:12px}.stage{font-size:13px}#plot{height:155px}}
+</style></head>
+<body><header><div><nav><b>SEBASTIAN GUO &nbsp; / &nbsp; PRODUCT OPERATIONS</b><a href="https://github.com/SebGuo/global-app-distribution-operations">GitHub ↗</a></nav>
+<h1>UK acquisition &amp; activation</h1><p>Jul–Dec 2025 · Synthetic data · Follow each registration route to the first fee-paying futures trade.</p></div></header>
+<main>
+<form id="filters">
+<label>Registration route<select id="route"><option value="">All routes</option><option>App</option><option>Website</option><option>Other</option></select></label>
+<label>App device<select id="device"><option value="">All devices</option><option>iOS</option><option>Android</option></select></label>
+<label>Acquisition channel<select id="channel"><option value="">All channels</option></select></label>
+<label>Registration month<select id="month"><option value="">All six months</option></select></label>
+</form>
+<div id="stats" aria-live="polite"></div>
+<div class="grid"><section><div class="line"><h2 id="title">Conversion funnel</h2><small>From previous step</small></div>
+<div id="steps"></div><p id="help" class="sub"></p></section>
+<section><div class="line"><h2>Daily trend</h2><select aria-label="Daily metric" id="metric"><option value="0">Visits</option><option value="3">Registrations</option><option value="6">First paid traders</option></select></div>
+<div id="tip"></div><svg id="plot" role="img" aria-label="Daily counts"></svg>
+<div class="line"><small>Gold bands · Simulated campaigns</small><small>UTC · Cohort date</small></div>
+<p id="callout"></p></section></div>
+<section><div class="line"><h2>Conversion breakdown</h2><select id="group" aria-label="Break down by"><option value="route">Registration route</option><option value="channel">Channel</option><option value="month">Month</option></select></div>
+<div style="overflow:auto"><table><thead><tr><th id="dimension">Route</th><th>Visits</th><th>Registered</th><th>Verified</th><th>Funded</th><th>First paid</th><th>Paid / registered</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="audit"></p></section>
+<footer><div class="line"><span>Each account has one route and one channel. Visits count sessions. <a href="https://github.com/SebGuo/global-app-distribution-operations/blob/main/measurement.md">Methodology</a></span><button id="reset">Reset filters</button></div>
+<p>Select an app device to isolate the App route. Other covers assisted or unclassified signups. Counts follow registration cohorts through 31 December. Recent cohorts have shorter follow-up. Illustrative campaign traffic and route shares cannot establish incremental impact.</p>
+<a href="https://github.com/SebGuo/exchange-growth-analytics">UK growth study ↗</a> · <a href="https://github.com/SebGuo/global-app-distribution-operations/blob/main/results/funnel.csv">Daily CSV ↗</a></footer>
+</main>
+<script type="text/plain" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('en-GB');
+const pct=(x,y)=>y?new Intl.NumberFormat('en-GB',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2}).format(x/y):'—';
+const periods=__WINDOWS__;
+const rows=$('data').textContent.trim().split('\n').slice(1).map(l=>{
+ const [date,channel,route,device,...v]=l.split(',');
+ return {date,channel,route,device,month:date.slice(0,7),v:v.map(Number)}
+});
+const keys=['channel','month','device','route'];
+for(const k of ['channel','month'])for(const x of [...new Set(rows.map(r=>r[k]))].sort())$(k).add(new Option(x,x));
+function sum(arr){let s=Array(9).fill(0);for(const r of arr)r.v.forEach((v,i)=>s[i]+=v);return s}
+function by(arr,k){
+ const groups=new Map();
+ for(const r of arr){if(!groups.has(r[k]))groups.set(r[k],[]);groups.get(r[k]).push(r)}
+ return Array.from(groups,([key,rs])=>[key,sum(rs)])
+}
+function chart(arr){
+ const plot=$('plot'), m=+$('metric').value, points=by(arr,'date').map(([d,v])=>[d,v[m]]);
+ const w=plot.clientWidth||480,h=plot.clientHeight||180,dx=(w-44)/points.length,peak=Math.max(...points.map(p=>p[1])),max=Math.max(2,Math.ceil(peak/2)*2);
+ const x=i=>36+(i+.5)*dx,y=v=>h-23-v*(h-33)/max;
+ let svg='';
+ for(let i=0;i<points.length;i++){
+  const d=points[i][0].slice(5);
+  if(periods.some(([a,b])=>d>=a&&d<=b))svg+='<rect fill="#fff0ca" x="'+(x(i)-dx/2)+'" width="'+(dx+.3)+'" y="10" height="'+(h-33)+'"/>';
+  if(d.endsWith('-01')||(points.length<32&&[8,15,22].includes(i)))svg+='<text x="'+x(i)+'" y="'+(h-4)+'" fill="#536679" font-size="11">'+d+'</text>';
+ }
+ for(const v of [0,max/2,max])svg+='<path d="M34 '+y(v)+' H'+w+'" stroke="#dce6ec"/><text x="0" y="'+(y(v)+4)+'" fill="#536679" font-size="11">'+v+'</text>';
+ svg+='<polyline fill="none" stroke="#087e75" stroke-width="2" stroke-linejoin="round" points="'+points.map((p,i)=>x(i)+','+y(p[1])).join(' ')+'"/><circle id="dot" r="4" fill="#112d42"/>';
+ plot.innerHTML=svg;
+ function focus(i){$('tip').textContent=points[i][0]+'  ·  '+num(points[i][1])+' '+$('metric').selectedOptions[0].text.toLowerCase();$('dot').setAttribute('cx',x(i));$('dot').setAttribute('cy',y(points[i][1]))}
+ focus(points.findIndex(p=>p[1]===peak));
+ plot.onpointermove=plot.onpointerdown=e=>focus(Math.max(0,Math.min(points.length-1,Math.floor((e.clientX-plot.getBoundingClientRect().left-36)/dx))));
+}
+function render(){
+ const arr=rows.filter(r=>keys.every(k=>!$(k).value||$(k).value===r[k])),s=sum(arr),app=$('route').value==='App';
+ $('stats').innerHTML=[['Visits',num(s[0]),'Modelled sessions'],['Registrations',num(s[3]),'Unique accounts'],['First paid traders',num(s[6]),'Zero-fee fills excluded'],['Activation',pct(s[6],s[3]),'Paid / registered']].map(([l,v,t])=>'<article>'+l+'<strong>'+v+'</strong><small>'+t+'</small></article>').join('');
+ const names=['Visits','Download clicks','First opens','Registrations','Identity verified','First deposit','First paid trade'], stages=app?[0,1,2,3,4,5,6]:[0,3,4,5,6];
+ $('title').textContent=($('route').value||'UK')+' funnel';
+ $('steps').innerHTML=stages.map((k,i)=>'<div class="stage">'+names[k]+'<b>'+num(s[k])+'</b><em>'+(i?pct(s[k],s[stages[i-1]]):'—')+'</em><div class="track"><span style="width:'+100*s[k]/s[0]+'%"></span></div></div>').join('');
+ $('help').textContent=app?'A first open is the first matched app launch. An outbound click alone cannot confirm an install.':'Only the App route includes download clicks and first opens. Select App to inspect those steps.';
+ chart(arr);
+ const worst=stages.slice(1).map((k,i)=>[stages[i],k]).filter(([a])=>s[a]).sort(([a,b],[c,d])=>s[b]/s[a]-s[d]/s[c])[0];
+ $('callout').textContent=worst?'Largest proportional drop · '+names[worst[0]]+' → '+names[worst[1]]+'. '+pct(s[worst[0]]-s[worst[1]],s[worst[0]])+' did not progress. Check attribution before reallocating spend.':'Insufficient traffic.';
+ const dim=$('group').value;
+ $('dimension').textContent=$('group').selectedOptions[0].text;
+ $('body').innerHTML=by(arr,dim).sort(([a,v],[b,u])=>dim==='month'?a.localeCompare(b):u[3]-v[3]).map(([name,v])=>'<tr><td>'+name+'</td>'+[0,3,4,5,6].map(i=>'<td>'+num(v[i])+'</td>').join('')+'<td>'+pct(v[6],v[3])+'</td></tr>').join('');
+ $('audit').textContent='After account review · '+num(s[7])+' eligible registrations, '+num(s[8])+' first paid traders ('+pct(s[8],s[7])+'). All charts above show pre-review counts.';
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=()=>{
+ if(el.id==='device'&&el.value)$('route').value='App';
+ if(el.id==='route'&&el.value!=='App')$('device').value='';
+ render()
+});
+$('reset').onclick=()=>{document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);render()};
+window.onresize=render;
+render();
+</script></body></html>
