@@ -1,0 +1,9 @@
+platform,channel,visits,clicks,first_opens,click_pct,open_per_click_pct,open_per_visit_pct
+Android,community,500,353,167,70.6,47.31,33.4
+Android,creator,500,264,172,52.8,65.15,34.4
+Android,partner,500,242,158,48.4,65.29,31.6
+Android,website,500,318,224,63.6,70.44,44.8
+iOS,community,500,330,150,66.0,45.45,30.0
+iOS,creator,500,266,170,53.2,63.91,34.0
+iOS,partner,500,253,148,50.6,58.5,29.6
+iOS,website,500,297,224,59.4,75.42,44.8
