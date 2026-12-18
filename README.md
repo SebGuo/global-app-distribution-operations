@@ -1,14 +1,16 @@
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **04** &nbsp; / &nbsp; Product operations
+
 # Global app distribution | From UK discovery to global rollout
 
-**Sebastian Guo · MEXC · UK Marketing Manager · Growth Operations · 2025**
+**MEXC · UK Marketing Manager, Growth Operations · 2025**
+
+**[Live dashboard ↗](https://sebguo.github.io/global-app-distribution-operations/)** · [Live product](https://www.mexc.com/download) · [Rollout](delivery.md) · [Wireframes](prototype.svg) · [SQL funnel](sql/funnel.sql)
 
 I raised a UK app availability issue with headquarters and led the launch of a shared download page in **25 days**. After launch, I helped regional teams adapt the experience for a global rollout.
 
-| First launch | Product scope | Adoption |
-|---|---|---|
-| **25 days** from proposal | **iOS and Android** | Headquarters adopted the UK proposal for global rollout |
+**Case scope** · 25 days to first launch · iOS and Android · UK proposal adopted for global rollout
 
-**[Open the interactive UK dashboard](https://sebguo.github.io/global-app-distribution-operations/)** · [Live product](https://www.mexc.com/download) · [Requirements and rollout](delivery.md) · [Wireframes](prototype.svg) · [A/B analysis](measurement.md)
+UK acquisition model · Synthetic data · July–December 2025 · [Attribution and A/B analysis](measurement.md)
 
 ## Why a shared page?
 
