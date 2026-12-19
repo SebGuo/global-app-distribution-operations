@@ -1,10 +1,10 @@
-[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **04** &nbsp; / &nbsp; Product operations
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **01** &nbsp; / &nbsp; Product operations
 
-# Global app distribution | From UK discovery to global rollout
+# App Distribution & Mobile Web Access
 
-**MEXC · UK Marketing Manager, Growth Operations · 2025**
+**MEXC · UK product operations project · 2025**
 
-**[Live dashboard ↗](https://sebguo.github.io/global-app-distribution-operations/)** · [Live product](https://www.mexc.com/download) · [Rollout](delivery.md) · [Wireframes](prototype.svg) · [SQL funnel](sql/funnel.sql)
+**[Live dashboard ↗](https://sebguo.github.io/global-app-distribution-operations/)** · [App download](https://www.mexc.com/download) · [Mobile website](https://www.mexc.com/) · [Rollout](delivery.md) · [Wireframes](prototype.svg) · [SQL funnel](sql/funnel.sql)
 
 I raised a UK app availability issue with headquarters and led the launch of a shared download page in **25 days**. After launch, I helped regional teams adapt the experience for a global rollout.
 
@@ -40,6 +40,12 @@ I proposed a shared destination where teams could maintain installation guidance
 | Track the source of each visit | Teams could distinguish website, community, creator and partner traffic. |
 
 The core experience remained in use when I reviewed it in December 2026. The public page shows the current interface. The project history is my account of the work.
+
+## Mobile web access without a download
+
+Customers who preferred to stay in the browser could use the [MEXC website](https://www.mexc.com/) on their phone and choose **Add to Home Screen** for quicker return visits. I coordinated the work across departments, including the backend changes needed to support this route. The 25-day milestone covers the first release of the download page only.
+
+A home-screen shortcut opens the website. It does not establish that someone installed the native app or created a new account. The model groups browser signups under **Website** and has no separate count of shortcuts or mobile web adoption.
 
 ## How much activation can the app route explain?
 

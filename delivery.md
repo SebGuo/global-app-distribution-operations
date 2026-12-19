@@ -6,6 +6,12 @@
 
 I took the initial request to headquarters, consolidated market needs and translated the proposal into wireframes and requirements for IT. The first release took 25 days. I then helped other markets adapt the content. The checklist below describes how I would verify a comparable release today.
 
+## Mobile web coordination
+
+I worked across departments to coordinate the mobile web experience and the backend work it required. Customers could use the product in their browser and add a shortcut to their home screen. The download page and the website served different needs.
+
+For a comparable release, I would check that a returning web user can reopen the site from the shortcut and that the visit creates neither an app install nor a duplicate registration in reporting.
+
 ## Acceptance criteria
 
 | Situation | Expected behaviour | Release check |
