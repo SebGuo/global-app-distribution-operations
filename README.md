@@ -6,6 +6,8 @@
 
 **[Live dashboard ↗](https://sebguo.github.io/global-app-distribution-operations/)** · [App download](https://www.mexc.com/download) · [Mobile website](https://www.mexc.com/) · [Rollout](delivery.md) · [Wireframes](prototype.svg) · [SQL funnel](sql/funnel.sql)
 
+[![UK activation funnel and daily traffic by registration route](dashboard-preview.jpg)](https://sebguo.github.io/global-app-distribution-operations/)
+
 I raised a UK app availability issue with headquarters and led the launch of a shared download page in **25 days**. After launch, I helped regional teams adapt the experience for a global rollout.
 
 **Case scope** · 25 days to first launch · iOS and Android · UK proposal adopted for global rollout
