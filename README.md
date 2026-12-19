@@ -1,8 +1,8 @@
-[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **M01** &nbsp; / &nbsp; Product operations
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **M01** &nbsp; / &nbsp; Product operations &nbsp; / &nbsp; [Case study](https://sebguo.github.io/cases/m01/) · [Portfolio](https://sebguo.github.io/)
 
 # App Distribution & Mobile Web Access
 
-**MEXC · Marketing & Community Manager · UK product operations · 2025**
+**MEXC · Marketing & Strategy Manager · UK product operations · 2025**
 
 **[Live dashboard ↗](https://sebguo.github.io/global-app-distribution-operations/)** · [App download](https://www.mexc.com/download) · [Mobile website](https://www.mexc.com/) · [Rollout](delivery.md) · [Wireframes](prototype.svg) · [SQL funnel](sql/funnel.sql)
 
