@@ -51,6 +51,18 @@ A home-screen shortcut opens the website. It does not establish that someone ins
 
 I worked on several rounds of refinements to both the download page and the mobile web experience. Both retained the same core journeys. When I revisited the public interfaces after leaving MEXC, those journeys still looked familiar. That observation covers the visible experience only.
 
+### From support questions to release checks
+
+I investigated campaign links reported as inaccessible, tested help links and maintained guidance for recurring download and registration questions. I also helped colleagues build and review localised landing pages. These examples show how I would turn those reports into repeatable acceptance checks.
+
+| User report | Reproduce and isolate | Close the issue when |
+|---|---|---|
+| “The link opens a blank page.” | Compare the tagged link in an in-app browser and the system browser. Check redirects and the destination separately. | Both paths show the intended page or a clear supported fallback, with source attribution intact. |
+| “I can’t see the app in my store.” | Confirm the device and supported market. Check the current availability message. | The guide shows only available options and an appropriate support route. |
+| “I registered but the offer is missing.” | Verify campaign dates, market rules and the link between registration and offer enrolment. | Support can explain the eligibility decision without asking for private details in a public channel. |
+
+For every change, update the landing page and support article together. Log locale, device, route, expected result and retest outcome. The checklist is a reconstruction for this case.
+
 ## How much activation can the app route explain?
 
 The UK model assigns **6,378 of 12,023 registrations** to the app route. Counting every UK signup as a download-page conversion would incorrectly include 5,645 website and other registrations. The split illustrates an attribution problem. It cannot measure the actual impact of the launch.
