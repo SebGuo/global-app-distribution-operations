@@ -8,11 +8,11 @@
 
 [![UK activation funnel and daily traffic by registration route](dashboard-preview.jpg)](https://sebguo.github.io/global-app-distribution-operations/)
 
-I raised a UK app availability issue with headquarters and led the launch of a shared download page in **25 days**. After launch, I helped regional teams adapt the experience for a global rollout.
+Identified a UK app access barrier, secured approval from headquarters and led delivery of a shared download page with IT. Worked with regional teams to adapt the page for global rollout.
 
-**Case scope** · 25 days to first launch · iOS and Android · UK proposal adopted for global rollout
+**Case scope** · iOS and Android · UK proposal adopted for global rollout
 
-UK acquisition model · Synthetic data · July–December 2025 · [Attribution and A/B analysis](measurement.md)
+UK acquisition model · Synthetic data · Jul 2025 – Dec 2025 · [Attribution and A/B analysis](measurement.md)
 
 ## Why a shared page?
 
