@@ -4,7 +4,7 @@
 
 ## Scope and ownership
 
-I took the initial request to headquarters, consolidated market needs and translated the proposal into wireframes and requirements for IT. The first release took 25 days. I then helped other markets adapt the content. The checklist below describes how I would verify a comparable release today.
+I took the initial request to headquarters, consolidated market needs and translated the proposal into wireframes and requirements for IT. I led delivery with IT and helped regional teams adapt the content for the global rollout. The checklist below describes how I would verify a comparable release today.
 
 ## Mobile web coordination
 

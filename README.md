@@ -27,7 +27,7 @@ I proposed a shared destination where teams could maintain installation guidance
 | UK discovery | Identified the gap between campaign links and what users could access in their local store. |
 | Headquarters review | Proposed one shared page and consolidated requirements across markets. |
 | Before launch | Produced wireframes, wrote and translated copy, and worked with IT on routing and tracking. |
-| **Day 25** | Launched the first version. |
+| Launch | Led delivery with IT and coordinated device-specific instructions. |
 | After launch | Helped regional teams adapt and roll out the shared experience. |
 
 ## What shipped
@@ -45,7 +45,7 @@ The live product links show the current interfaces. The project history and wire
 
 ## Mobile web access without a download
 
-Customers who preferred to stay in the browser could use the [MEXC website](https://www.mexc.com/) on their phone and choose **Add to Home Screen** for quicker return visits. I coordinated the work across departments, including the backend changes needed to support this route. The 25-day milestone covers the first release of the download page only.
+Customers who preferred to stay in the browser could use the [MEXC website](https://www.mexc.com/) on their phone and choose **Add to Home Screen** for quicker return visits. I coordinated the work across departments, including the backend changes needed to support this route.
 
 A home-screen shortcut opens the website. It does not establish that someone installed the native app or created a new account. The model groups browser signups under **Website** and has no separate count of shortcuts or mobile web adoption.
 
